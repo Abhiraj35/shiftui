@@ -1,0 +1,80 @@
+---
+title: Social Links
+description: A row of branded social buttons with gradient tones.
+---
+
+import { SocialLinks } from "@/registry/new-york/social-links";
+
+<ComponentPreview name="social-links">
+  <SocialLinks />
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://frame-ui.example.com/r/social-links.json
+```
+
+## Usage
+
+Import the component from your UI folder:
+
+```tsx
+import { SocialLinks } from "@/components/ui/social-links";
+
+export function MyComponent() {
+  return <SocialLinks />;
+}
+```
+
+Out of the box it renders LinkedIn, GitHub, X, and a "Book a call" link.
+
+## Custom links
+
+Pass a `links` array to render your own set. Each item needs a `label`
+(used as the accessible name), an `href`, an `icon`, and an optional `tone`:
+
+```tsx
+import { GitHubIcon, SocialLinks, XIcon } from "@/components/ui/social-links";
+
+export function MyComponent() {
+  return (
+    <SocialLinks
+      links={[
+        {
+          label: "GitHub",
+          href: "https://github.com/quantapar",
+          icon: <GitHubIcon />,
+          tone: "neutral",
+        },
+        {
+          label: "X",
+          href: "https://x.com/quantapar",
+          icon: <XIcon />,
+          tone: "dark",
+        },
+      ]}
+    />
+  );
+}
+```
+
+## Tones
+
+`tone` accepts one of `blue`, `emerald`, `neutral`, `dark`, `rose`, `violet`,
+`amber`, or `sky`. It maps to a full Tailwind gradient, so every class string
+is static and safe for the compiler to detect.
+
+## API
+
+### `SocialLinks`
+
+| Prop        | Type           | Default              |
+| ----------- | -------------- | -------------------- |
+| `links`     | `SocialLink[]` | `defaultSocialLinks` |
+| `className` | `string`       | -                    |
+
+### `SocialLinkButton`
+
+Extends the native `<a>` props with `label`, `href`, `icon`, and `tone`. Use it
+to build a standalone button when you don't need the row layout.

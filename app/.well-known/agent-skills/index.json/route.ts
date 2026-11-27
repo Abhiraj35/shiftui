@@ -12,9 +12,9 @@ export const GET = (request: Request) => {
       skills: [
         {
           description:
-            "Install and use components from this public shadcn registry starter and documentation site.",
+            "Install and use components from the public Frame UI registry and documentation site.",
           digest: siteAgentSkillDigest(),
-          name: "registry-starter",
+          name: "frame-ui-registry",
           type: "skill-md",
           url: `${base}${ROUTES.AGENT_SKILLS_SITE_SKILL}`,
         },

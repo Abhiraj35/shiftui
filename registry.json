@@ -1,17 +1,30 @@
 {
-  "name": "startercn",
-  "homepage": "https://github.com/shadcn-labs/startercn",
+  "name": "Frame UI",
+  "homepage": "https://github.com",
   "items": [
     {
-      "name": "your-component",
+      "name": "social-links",
       "type": "registry:ui",
-      "title": "Your Component",
-      "description": "A placeholder component. Replace this with your custom shadcn component.",
+      "title": "Social Links",
+      "description": "A row of branded social buttons with gradient tones, built-in accessibility labels, and a hover/focus treatment.",
       "files": [
         {
-          "path": "registry/new-york/your-component.tsx",
+          "path": "registry/new-york/social-links.tsx",
           "type": "registry:ui",
-          "target": "components/ui/your-component.tsx"
+          "target": "components/ui/social-links.tsx"
+        }
+      ]
+    },
+    {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "Action Button",
+      "description": "A social style action button for custom SVGs and icon components, with gradient tones and an accessible label.",
+      "files": [
+        {
+          "path": "registry/new-york/action-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/action-button.tsx"
         }
       ]
     }

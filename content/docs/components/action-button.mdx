@@ -1,0 +1,80 @@
+---
+title: Action Button
+description: A social style action button for custom SVGs and icon components.
+---
+
+import { ActionButton } from "@/registry/new-york/action-button";
+import { Heart, Plus, Sparkles } from "lucide-react";
+
+<ComponentPreview name="action-button">
+  <div className="flex items-center gap-4">
+    <ActionButton icon={<Heart size={15} />} label="Like" tone="rose" />
+    <ActionButton icon={<Plus size={15} />} label="Add item" tone="blue" />
+    <ActionButton icon={<Sparkles size={15} />} label="Enhance" tone="violet" />
+  </div>
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://frame-ui.example.com/r/action-button.json
+```
+
+## Usage
+
+Use it for actions that need the same compact, colorful feel as the social
+buttons. The `icon` can be any icon component or custom SVG:
+
+```tsx
+import { ActionButton } from "@/components/ui/action-button";
+import { Heart } from "lucide-react";
+
+export function MyComponent() {
+  return (
+    <ActionButton
+      icon={<Heart size={15} />}
+      label="Like"
+      tone="rose"
+      onClick={() => console.log("Liked")}
+    />
+  );
+}
+```
+
+The `label` becomes the accessible name because the button has no visible
+text. Custom SVGs should use `currentColor` so they inherit the white icon
+color:
+
+```tsx
+<ActionButton
+  label="Save"
+  tone="emerald"
+  icon={
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <path
+        d="M5 12.5 10 17l9-10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  }
+/>
+```
+
+## Tones
+
+`tone` accepts `amber`, `blue`, `dark`, `emerald`, `neutral`, `rose`, `sky`,
+or `violet`. The tone controls both the gradient and the outside frame.
+
+## API
+
+### `ActionButton`
+
+| Prop    | Type                                                                   | Default   |
+| ------- | ---------------------------------------------------------------------- | --------- |
+| `icon`  | `React.ReactNode`                                                      | required  |
+| `label` | `string`                                                               | required  |
+| `tone`  | `amber \| blue \| dark \| emerald \| neutral \| rose \| sky \| violet` | `neutral` |
+
+Native button props such as `disabled`, `onClick`, and `type` are also
+supported. The component uses `type="button"` by default.

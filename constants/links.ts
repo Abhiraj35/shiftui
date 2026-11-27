@@ -1,11 +1,11 @@
 export const GITHUB = {
   branch: "main",
-  org: "shadcn-labs",
-  repo: "shadcn-registry-starter",
-  user: "Aniket-508",
+  org: "github",
+  repo: "Frame-UI",
+  user: "Frame-UI",
 } as const;
 
-const githubUrl = `https://github.com/${GITHUB.org}/${GITHUB.repo}`;
+const githubUrl = "https://github.com";
 
 export const LINK = {
   DISCORD: "https://discord.gg/N6G36KhYK4",
