@@ -2,6 +2,7 @@ import { SoundProvider } from "@web-kits/audio/react";
 import type { Metadata } from "next";
 
 import { Analytics } from "@/components/analytics";
+import { DialKitProvider } from "@/components/dialkit-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { META_THEME_COLORS } from "@/constants/site";
@@ -45,6 +46,7 @@ const RootLayout = ({
         <ThemeProvider>
           {children}
           <Toaster position="top-center" />
+          <DialKitProvider />
           <Analytics />
         </ThemeProvider>
       </SoundProvider>

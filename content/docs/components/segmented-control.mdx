@@ -1,0 +1,42 @@
+---
+title: Segmented Control
+description: A tactile segmented control with a recessed mat-well track and spring-driven mat-cap selection pill.
+---
+
+import { SegmentedControlDemo } from "@/components/demos/segmented-control-demo";
+
+<ComponentPreview name="segmented-control">
+  <SegmentedControlDemo />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { SegmentedControl } from "@/components/interior/segmented-control";
+
+export function ViewSwitcher() {
+  return (
+    <SegmentedControl
+      defaultValue="overview"
+      options={[
+        { value: "overview", label: "Overview" },
+        { value: "usage", label: "Usage" },
+        { value: "billing", label: "Billing" },
+      ]}
+    />
+  );
+}
+```
+
+## API
+
+### `SegmentedControl`
+
+| Prop            | Type                          | Default |
+| --------------- | ----------------------------- | ------- |
+| `options`       | `readonly SegmentOption<T>[]` | —       |
+| `value`         | `T`                           | —       |
+| `defaultValue`  | `T`                           | —       |
+| `onValueChange` | `(value: T) => void`          | —       |
+| `size`          | `"sm" \| "md"`                | `"md"`  |
+| `fullWidth`     | `boolean`                     | `false` |

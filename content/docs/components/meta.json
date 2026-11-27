@@ -1,4 +1,13 @@
 {
   "title": "Components",
-  "pages": ["index", "social-links", "action-button"]
+  "pages": [
+    "index",
+    "button",
+    "social-links",
+    "action-button",
+    "pixel-toast",
+    "hold-to-confirm",
+    "pricing-toggle",
+    "segmented-control"
+  ]
 }

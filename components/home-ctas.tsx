@@ -26,7 +26,11 @@ const GetStartedButton = () => {
     <Button
       asChild
       sound="click"
-      className="px-4"
+      className="mat-ink press h-9 rounded-[9px] border-0 px-4 text-[13.5px] font-medium hover:opacity-95 focus-visible:ring-2 focus-visible:ring-neutral-400 sm:h-10 sm:px-4.5 sm:text-[14px] dark:focus-visible:ring-neutral-500"
+      style={{
+        WebkitTapHighlightColor: "transparent",
+        touchAction: "manipulation",
+      }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
@@ -52,9 +56,13 @@ const BrowseComponentsButton = () => {
   return (
     <Button
       asChild
-      variant="outline"
+      variant="ghost"
       sound="click"
-      className="px-4"
+      className="mat-cap press h-9 rounded-[9px] border-0 px-4 text-[13.5px] font-medium text-[var(--int-ink)] hover:bg-transparent hover:text-[var(--int-ink)] focus-visible:ring-2 focus-visible:ring-neutral-400 sm:h-10 sm:px-4.5 sm:text-[14px] dark:focus-visible:ring-neutral-500"
+      style={{
+        WebkitTapHighlightColor: "transparent",
+        touchAction: "manipulation",
+      }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >

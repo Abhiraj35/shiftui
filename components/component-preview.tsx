@@ -16,7 +16,7 @@ export const ComponentPreview = ({
   className?: string;
   children?: ReactNode;
 }) => (
-  <>
+  <div className="not-prose my-6 flex flex-col gap-6">
     <div
       data-slot="component-preview"
       className={cn(
@@ -27,5 +27,5 @@ export const ComponentPreview = ({
       {children}
     </div>
     <ComponentSource name={name} src={src} title={title} />
-  </>
+  </div>
 );

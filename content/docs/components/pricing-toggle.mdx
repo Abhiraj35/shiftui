@@ -1,0 +1,39 @@
+---
+title: Pricing Toggle
+description: An Interior-style billing cycle toggle with a recessed track, spring-driven keycap pill, and savings badge.
+---
+
+import { PricingToggleDemo } from "@/components/demos/pricing-toggle-demo";
+
+<ComponentPreview name="pricing-toggle">
+  <PricingToggleDemo />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { useState } from "react";
+import {
+  PricingToggle,
+  type BillingInterval,
+} from "@/components/interior/pricing-toggle";
+
+export function BillingSelector() {
+  const [billing, setBilling] = useState<BillingInterval>("yearly");
+  return <PricingToggle value={billing} onValueChange={setBilling} />;
+}
+```
+
+## API
+
+### `PricingToggle`
+
+| Prop            | Type                               | Default      |
+| --------------- | ---------------------------------- | ------------ |
+| `value`         | `"monthly" \| "yearly"`            | —            |
+| `defaultValue`  | `"monthly" \| "yearly"`            | `"yearly"`   |
+| `onValueChange` | `(value: BillingInterval) => void` | —            |
+| `monthlyLabel`  | `string`                           | `"Monthly"`  |
+| `yearlyLabel`   | `string`                           | `"Yearly"`   |
+| `savingsBadge`  | `string`                           | `"Save 20%"` |
+| `size`          | `"sm" \| "md"`                     | `"md"`       |

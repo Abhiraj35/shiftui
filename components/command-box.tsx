@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useRef } from "react";
 
 import { CopyButton } from "@/components/copy-button";
@@ -13,6 +13,14 @@ import type { PackageManager } from "@/hooks/use-package-manager";
 import { usePackageManager } from "@/hooks/use-package-manager";
 import { cn } from "@/lib/utils";
 import registry from "@/registry.json";
+
+const PILL_SPRING = {
+  damping: 34,
+  mass: 0.45,
+  stiffness: 520,
+  type: "spring",
+} as const;
+const INSTANT = { duration: 0 } as const;
 
 const pmCommands = {
   bun: "bunx --bun",
@@ -31,13 +39,15 @@ const registryItemNames = registry.items
 
 export const CommandBox = ({ className }: { className?: string }) => {
   const [packageManager, setPackageManager] = usePackageManager();
+  const reduced = useReducedMotion();
+  const pillTransition = reduced ? INSTANT : PILL_SPRING;
 
   const currentItemRef = useRef(registryItemNames[0]);
 
   return (
     <div
       className={cn(
-        "bg-code text-code-foreground relative overflow-hidden rounded-lg text-sm",
+        "mat-panel text-code-foreground relative overflow-hidden rounded-[12px] text-sm shadow-[0_18px_40px_-20px_rgba(15,23,42,0.35)] backdrop-blur-md dark:shadow-[0_20px_44px_-18px_rgba(0,0,0,0.75)]",
         className
       )}
     >
@@ -48,31 +58,47 @@ export const CommandBox = ({ className }: { className?: string }) => {
         }}
         value={packageManager}
       >
-        <div className="border-border/50 flex items-center gap-2 border-b px-3 py-1">
-          <TabsList className="rounded-none bg-transparent p-0 [&_svg]:me-2 [&_svg]:size-4 [&_svg]:text-muted-foreground">
-            {getIconForPackageManager(packageManager)}
+        <div className="border-border/50 flex items-center justify-between gap-2 border-b px-3 py-2">
+          <div className="flex items-center gap-2.5">
+            <span className="text-muted-foreground flex size-6 items-center justify-center [&_svg]:size-4">
+              {getIconForPackageManager(packageManager)}
+            </span>
 
-            {Object.entries(pmCommands).map(([key]) => (
-              <TabsTrigger
-                key={key}
-                className="data-[state=active]:border-input h-7 border border-transparent pt-0.5 data-[state=active]:shadow-none"
-                sound="tabSwitch"
-                value={key}
-              >
-                {key}
-              </TabsTrigger>
-            ))}
-          </TabsList>
+            <TabsList className="mat-well h-auto gap-0.5 rounded-[8px] p-0.5">
+              {Object.entries(pmCommands).map(([key]) => {
+                const isActive = packageManager === key;
+                return (
+                  <TabsTrigger
+                    key={key}
+                    className="relative h-6.5 rounded-[6px] border-0 bg-transparent px-2.5 text-xs font-medium text-[var(--int-ink-2)] shadow-none transition-colors hover:text-[var(--int-ink)] data-[state=active]:bg-transparent data-[state=active]:text-[var(--int-ink)] data-[state=active]:shadow-none"
+                    sound="tabSwitch"
+                    value={key}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="command-pm-pill"
+                        initial={false}
+                        transition={pillTransition}
+                        aria-hidden="true"
+                        className="mat-cap pointer-events-none absolute inset-0 rounded-[6px]"
+                      />
+                    )}
+                    <span className="relative z-10">{key}</span>
+                  </TabsTrigger>
+                );
+              })}
+            </TabsList>
+          </div>
         </div>
-        <pre className="-translate-y-px px-4 py-3.5">
+        <pre className="bg-background/55 dark:bg-black/35 px-4 py-3.5">
           <code
             data-language="bash"
-            className="text-left block font-mono text-sm text-muted-foreground max-sm:leading-6"
+            className="text-left block font-mono text-[13px] text-muted-foreground max-sm:leading-6 sm:text-sm"
           >
             {Object.entries(pmCommands).map(([key, command]) => (
               <TabsContent key={key} value={key} asChild>
                 <span className="block sm:inline-block">
-                  <span className="select-none">$ </span>
+                  <span className="select-none text-blue-500">$ </span>
                   {command} shadcn add{" "}
                   <span className="select-none sm:hidden" aria-hidden="true">
                     \
@@ -84,7 +110,7 @@ export const CommandBox = ({ className }: { className?: string }) => {
             <span>{SITE.REGISTRY}/</span>
 
             <TextFlip
-              className="text-foreground"
+              className="font-medium text-foreground"
               as={motion.span}
               variants={{
                 animate: { opacity: 1, y: 0 },
@@ -104,13 +130,13 @@ export const CommandBox = ({ className }: { className?: string }) => {
 
       <RegistryAddButton
         registry={SITE.REGISTRY}
-        className="absolute top-2 right-10 z-10 w-7 h-7 sm:w-auto gap-1.5 border-none px-2 opacity-70 hover:opacity-100 focus-visible:opacity-100 [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3.5"
+        className="absolute top-2.5 right-10 z-10 h-7 w-7 gap-1.5 border-none px-2 opacity-75 hover:opacity-100 focus-visible:opacity-100 sm:w-auto [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3.5"
         variant="ghost"
         size="sm"
       />
 
       <CopyButton
-        className="absolute top-2 right-2 z-10 size-7 opacity-70 hover:opacity-100 focus-visible:opacity-100"
+        className="absolute top-2.5 right-2 z-10 size-7 opacity-75 hover:opacity-100 focus-visible:opacity-100"
         value={() =>
           `${pmCommands[packageManager]} shadcn@latest add ${SITE.REGISTRY}/${currentItemRef.current}`
         }

@@ -1,0 +1,84 @@
+---
+title: Pixel Toast
+description: An animated toast surface with pixel progress bars, tone presets, and composable actions.
+---
+
+import { PixelToastDemo } from "@/components/demos/pixel-toast-demo";
+
+<ComponentPreview name="pixel-toast">
+  <PixelToastDemo />
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://frame-ui.example.com/r/pixel-toast.json
+```
+
+## Usage
+
+```tsx
+import { PixelToast } from "@/components/ui/pixel-toast";
+
+export function MyComponent() {
+  return (
+    <PixelToast
+      title="Changes saved"
+      description="Atlas redesign - 12 files"
+      tone="success"
+      duration={5000}
+      action={{
+        label: "View",
+        onClick: () => console.log("Open changes"),
+      }}
+      onDismiss={() => console.log("Toast dismissed")}
+    />
+  );
+}
+```
+
+The component renders the toast surface and progress animation. Manage
+visibility in the parent when the toast is dismissed or when its action is
+selected.
+
+## Presets
+
+The registry exports `pixelToastPresets` and `usePixelToastPreset` for common
+states such as rate limits, saved changes, failed deployments, and joined
+calls:
+
+```tsx
+import { PixelToast, usePixelToastPreset } from "@/components/ui/pixel-toast";
+
+export function SavedToast() {
+  const preset = usePixelToastPreset(1);
+
+  return (
+    <PixelToast {...preset} onDismiss={() => console.log("Toast dismissed")} />
+  );
+}
+```
+
+## API
+
+### `PixelToast`
+
+| Prop           | Type                                | Default    |
+| -------------- | ----------------------------------- | ---------- |
+| `title`        | `ReactNode`                         | required   |
+| `description`  | `ReactNode`                         | -          |
+| `tone`         | `'danger' \| 'success' \| 'accent'` | `'danger'` |
+| `icon`         | `ReactNode`                         | tone icon  |
+| `action`       | `PixelToastAction`                  | -          |
+| `duration`     | `number`                            | `5000`     |
+| `startedAt`    | `number`                            | mount time |
+| `dismissible`  | `boolean`                           | `true`     |
+| `onDismiss`    | `() => void`                        | -          |
+| `showProgress` | `boolean`                           | `true`     |
+| `showLayers`   | `boolean`                           | `true`     |
+| `className`    | `string`                            | -          |
+| `classNames`   | `PixelToastClassNames`              | -          |
+
+`PixelToastAction` accepts a `label`, an optional `icon`, and an optional
+`onClick` callback. `duration` controls the visual countdown only; it does not
+automatically dismiss the toast.

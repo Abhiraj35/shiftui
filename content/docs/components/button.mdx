@@ -1,0 +1,51 @@
+---
+title: Button
+description: A flexible button with animated backgrounds, icon aware spacing, multiple sizes, and pill shapes.
+---
+
+import { ButtonDemo } from "@/components/demos/button-demo";
+
+<ComponentPreview name="button">
+  <ButtonDemo />
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://frame-ui.example.com/r/button.json
+```
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function MyComponent() {
+  return <Button>Sign up</Button>;
+}
+```
+
+Use `asChild` when the button should render another element, such as a link:
+
+```tsx
+<Button variant="outline" size="lg" asChild>
+  <a href="/moodboards">Explore Moodboards</a>
+</Button>
+```
+
+Add `data-icon="inline-start"` or `data-icon="inline-end"` to an SVG to adjust
+the button padding automatically.
+
+## API
+
+### `Button`
+
+| Prop      | Type                                                                             | Default   |
+| --------- | -------------------------------------------------------------------------------- | --------- |
+| `variant` | `default \| destructive \| outline \| secondary \| ghost \| link`                | `default` |
+| `size`    | `default \| xs \| sm \| md \| lg \| xl \| icon \| icon-xs \| icon-sm \| icon-lg` | `default` |
+| `shape`   | `default \| pill`                                                                | `default` |
+| `asChild` | `boolean`                                                                        | `false`   |
+
+Native button props such as `disabled`, `onClick`, and `type` are also
+supported. The component uses `type="button"` by default.

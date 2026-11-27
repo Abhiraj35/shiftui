@@ -98,6 +98,55 @@
   --code-number: oklch(0.56 0 0);
   --selection: oklch(0.145 0 0);
   --selection-foreground: oklch(1 0 0);
+
+  /* Interior Design System Tokens */
+  --int-bezel: #f0f0f0;
+  --int-panel: #fff;
+  --int-panel-2: #fafafa;
+  --int-well: #f3f3f3;
+  --int-stage: #fcfcfc;
+  --int-sub: #f6f6f6;
+  --int-slab: #f2f2f1;
+  --int-room: #f1f1f1;
+  --int-ink: #1a1a1a;
+  --int-ink-2: #5f5f5f;
+  --int-ink-3: #8c8c8c;
+  --int-hairline: #00000014;
+  --int-hairline-strong: #00000024;
+  --int-ring: #0000001c;
+  --int-ring-2: #00000024;
+  --int-rim: #0000001a;
+  --int-hi: #fffffff2;
+  --int-lo: #0000000d;
+  --int-well-shade: #00000017;
+  --int-well-ring: #00000012;
+  --int-groove-hi: #fffffff2;
+  --int-btn-1: #fff;
+  --int-btn-2: #f4f4f4;
+  --int-key-1: #4a4a4a;
+  --int-key-2: #161616;
+  --int-key-ring: #0c0c0c;
+  --int-key-hi: #ffffff47;
+  --int-on-key: #fff;
+  --int-accent: #0f6fff;
+  --int-accent-soft: #e6f0ff;
+  --int-moss: #06b457;
+  --int-flag: #f2303f;
+  --int-shadow-float:
+    0 0 0 1px var(--int-ring-2), inset 0 1px 0 var(--int-hi),
+    0 14px 28px -14px #0000004d;
+  --int-shadow-lift:
+    0 0 0 1px var(--int-ring), inset 0 1px 0 var(--int-hi),
+    inset 0 -1px 0 var(--int-lo);
+  --int-shadow-well:
+    inset 0 1px 2px var(--int-well-shade), inset 0 0 0 1px var(--int-well-ring),
+    0 1px 0 var(--int-groove-hi);
+  --int-shadow-cap:
+    0 0 0 1px var(--int-ring-2), inset 0 1px 0 var(--int-hi),
+    inset 0 -1px 0 var(--int-lo);
+  --int-shadow-row:
+    0 0 0 1px var(--int-ring), inset 0 1px 0 var(--int-hi),
+    inset 0 -1px 0 var(--int-lo);
 }
 
 .dark {
@@ -140,6 +189,42 @@
   --code-number: oklch(0.72 0 0);
   --selection: oklch(0.922 0 0);
   --selection-foreground: oklch(0.205 0 0);
+
+  /* Interior Design System Tokens (Dark) */
+  --int-bezel: #0b0b0b;
+  --int-panel: #232322;
+  --int-panel-2: #1a1a19;
+  --int-well: #121211;
+  --int-stage: #1e1e1d;
+  --int-sub: #161615;
+  --int-slab: #1c1c1b;
+  --int-room: #0a0a0a;
+  --int-ink: #f0f0ee;
+  --int-ink-2: #a2a29e;
+  --int-ink-3: #72726e;
+  --int-hairline: #ffffff12;
+  --int-hairline-strong: #ffffff1f;
+  --int-ring: #050505;
+  --int-ring-2: #050505;
+  --int-rim: #ffffff1a;
+  --int-hi: #ffffff17;
+  --int-lo: #00000059;
+  --int-well-shade: #0009;
+  --int-well-ring: #00000080;
+  --int-groove-hi: #ffffff0e;
+  --int-btn-1: #323231;
+  --int-btn-2: #262625;
+  --int-key-1: #fff;
+  --int-key-2: #d6d6d2;
+  --int-key-ring: #000;
+  --int-key-hi: #fff;
+  --int-on-key: #141414;
+  --int-accent: #2e8bff;
+  --int-accent-soft: #2e8bff2e;
+  --int-moss: #2fe582;
+  --int-flag: #ff4658;
+  --int-shadow-float:
+    0 0 0 1px #000, inset 0 1px 0 var(--int-hi), 0 16px 30px -12px #000000e6;
 }
 
 @layer base {
@@ -516,4 +601,68 @@
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
+}
+
+/* DialKit Responsive & Mobile Styling */
+.dialkit-root {
+  font-family: inherit;
+}
+
+@media (max-width: 640px) {
+  .dialkit-panel[data-position="bottom-right"],
+  .dialkit-panel[data-position="bottom-left"] {
+    bottom: max(16px, env(safe-area-inset-bottom, 16px));
+  }
+  .dialkit-panel:not([data-mode="inline"])
+    .dialkit-panel-inner:not([data-collapsed="true"]) {
+    max-width: calc(100vw - 28px);
+    width: auto;
+  }
+}
+
+/* Interior Material Surface System */
+.mat-panel {
+  background: linear-gradient(180deg, var(--int-panel), var(--int-panel-2));
+  box-shadow: var(--int-shadow-lift);
+}
+
+.mat-float {
+  background: linear-gradient(180deg, var(--int-panel), var(--int-panel-2));
+  box-shadow: var(--int-shadow-float);
+}
+
+.mat-well {
+  background: var(--int-well);
+  box-shadow: var(--int-shadow-well);
+}
+
+.mat-stage {
+  background: var(--int-stage);
+  box-shadow: inset 0 0 0 1px var(--int-hairline);
+}
+
+.mat-cap {
+  background: linear-gradient(180deg, var(--int-btn-1), var(--int-btn-2));
+  box-shadow: var(--int-shadow-cap);
+}
+
+.mat-ink {
+  background: linear-gradient(180deg, var(--int-key-1), var(--int-key-2));
+  color: var(--int-on-key);
+  box-shadow:
+    0 0 0 1px var(--int-key-ring),
+    inset 0 1px 0 var(--int-key-hi),
+    inset 0 -1px 0 #00000038;
+}
+
+.mat-row {
+  background: linear-gradient(180deg, var(--int-btn-1), var(--int-btn-2));
+  box-shadow: var(--int-shadow-row);
+}
+
+.press {
+  transition: transform 100ms;
+}
+.press:active {
+  transform: scale(0.97);
 }

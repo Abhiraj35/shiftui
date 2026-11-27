@@ -5,9 +5,9 @@ import { Badge } from "@/components/ui/badge";
 
 export const Announcement = () => (
   <Badge asChild variant="secondary" className="bg-transparent">
-    <Link href="https://ui.shadcn.com" target="_blank" rel="noreferrer">
+    <Link href="/docs">
       <span className="flex size-2 rounded-full bg-blue-500" title="New" />
-      Built with shadcn registry <ArrowRightIcon />
+      Explore Frame UI <ArrowRightIcon />
     </Link>
   </Badge>
 );

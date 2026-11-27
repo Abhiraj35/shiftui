@@ -85,10 +85,7 @@ export const ComponentSource = async ({
   }
 
   return (
-    <CodeCollapsibleWrapper
-      className={className}
-      navTriggerClassName={cn(!title && "top-3")}
-    >
+    <CodeCollapsibleWrapper className={className}>
       <ComponentCode
         code={code}
         highlightedCode={highlightedCode}

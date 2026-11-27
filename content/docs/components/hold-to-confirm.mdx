@@ -1,0 +1,43 @@
+---
+title: Hold to Confirm
+description: A tactile destructive confirmation button with hold-to-confirm physics, discrete step fill, and fast release drain.
+---
+
+import { HoldToConfirmDemo } from "@/components/demos/hold-to-confirm-demo";
+
+<ComponentPreview name="hold-to-confirm">
+  <HoldToConfirmDemo />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { HoldToConfirm } from "@/components/interior/hold-to-confirm";
+
+export function DeleteProjectButton() {
+  return (
+    <HoldToConfirm onConfirm={() => console.log("Deleted")}>
+      Delete Project
+    </HoldToConfirm>
+  );
+}
+```
+
+## API
+
+### `HoldToConfirm`
+
+| Prop             | Type                          | Default            |
+| ---------------- | ----------------------------- | ------------------ |
+| `onConfirm`      | `() => void \| Promise<void>` | —                  |
+| `onAbort`        | `() => void`                  | —                  |
+| `duration`       | `number`                      | `1800`             |
+| `steps`          | `number`                      | `20`               |
+| `releaseRate`    | `number`                      | `2.5`              |
+| `moveTolerance`  | `number`                      | `10`               |
+| `depth`          | `number`                      | `2`                |
+| `haptic`         | `boolean`                     | `true`             |
+| `resetAfter`     | `number`                      | `1800`             |
+| `holdingLabel`   | `string`                      | `"Hold to delete"` |
+| `confirmedLabel` | `string`                      | `"Deleted"`        |
+| `disabled`       | `boolean`                     | `false`            |

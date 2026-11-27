@@ -1,3 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package-icon lucide-package"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description><dc:creator>RealFaviconGenerator</dc:creator><dc:source>https://realfavicongenerator.net</dc:source></rdf:Description></rdf:RDF></metadata><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><path d="m7.5 4.27 9 5.15"></path><style>@media (prefers-color-scheme: light) { :root { filter: none; } }
-@media (prefers-color-scheme: dark) { :root { filter: invert(100%); } }
-</style></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+  <polygon points="256,64 426.6,162.5 256,261 85.4,162.5"/>
+  <path d="M85.4 162.5 L256 261 L256 448 L85.4 349.5 Z"/>
+  <path d="M426.6 162.5 L256 261 L256 448 L426.6 349.5 Z"/>
+  <line x1="256" y1="261" x2="256" y2="448"/>
+  <polyline points="170.7,211.7 256,261 341.3,211.7"/>
+  <path d="M170.7 311 L213.3 335.5 L170.7 360"/>
+  <path d="M341.3 311 L298.7 335.5 L341.3 360"/>
+  <line x1="256" y1="64" x2="256" y2="162.5"/>
+  <polyline points="170.7,113.2 256,162.5 341.3,113.2"/>
+</svg>

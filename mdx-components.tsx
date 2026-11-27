@@ -9,6 +9,10 @@ import { ComponentPreview } from "@/components/component-preview";
 import { ComponentSource } from "@/components/component-source";
 import { ComponentsList } from "@/components/components-list";
 import { CopyButton } from "@/components/copy-button";
+import { ActionButtonDemo } from "@/components/demos/action-button-demo";
+import { ButtonDemo } from "@/components/demos/button-demo";
+import { PixelToastDemo } from "@/components/demos/pixel-toast-demo";
+import { SocialLinksDemo } from "@/components/demos/social-links-demo";
 import { getIconForLanguageExtension } from "@/components/icons";
 import {
   Accordion,
@@ -30,11 +34,13 @@ export const mdxComponents = {
   AccordionTrigger: (
     props: React.ComponentProps<typeof AccordionTriggerBase>
   ) => <AccordionTriggerBase sound="click" {...props} />,
+  ActionButtonDemo,
   Alert,
   AlertDescription,
   AlertTitle,
   AspectRatio,
   Button,
+  ButtonDemo,
   Callout,
   CodeTabs,
   ComponentPreview,
@@ -99,6 +105,8 @@ export const mdxComponents = {
       {...props}
     />
   ),
+  PixelToastDemo,
+  SocialLinksDemo,
   Step: ({ className, children, ...props }: React.ComponentProps<"h3">) => (
     <h3
       className={cn(

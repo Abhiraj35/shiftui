@@ -94,7 +94,7 @@ export const baseMetadata: Metadata = {
     title: SITE.NAME,
   },
   applicationName: SITE.NAME,
-  authors: [{ name: SITE.AUTHOR.NAME, url: LINK.PORTFOLIO }],
+  authors: [{ name: SITE.AUTHOR.NAME, url: LINK.GITHUB }],
   category: "technology",
   creator: SITE.AUTHOR.NAME,
   description: SITE.DESCRIPTION.LONG,
@@ -105,15 +105,6 @@ export const baseMetadata: Metadata = {
       url: "/apple-touch-icon.png",
     },
     icon: [
-      {
-        sizes: "32x32",
-        url: "/favicon.ico",
-      },
-      {
-        sizes: "96x96",
-        type: "image/png",
-        url: "/favicon-96x96.png",
-      },
       {
         media: "(prefers-color-scheme: light)",
         sizes: "any",
@@ -127,7 +118,7 @@ export const baseMetadata: Metadata = {
         url: "/favicon-dark.svg",
       },
     ],
-    shortcut: "/favicon-16x16.png",
+    shortcut: "/favicon.svg",
   },
   keywords: [...SITE.KEYWORDS],
   manifest: ROUTES.MANIFEST,
