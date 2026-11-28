@@ -1,6 +1,6 @@
 /**
- * Slowly drifting Bayer halftone bands with a gently pointer-warped texture,
- * adapted to switch seamlessly between light and dark themes.
+ * Monochrome Bayer halftone with slowly rotating ripples and a pointer-warped
+ * texture. Theme-aware: black ink on white paper, light ink on black paper.
  */
 "use client";
 
@@ -45,17 +45,30 @@ void main() {
   vec2 uv = (cellCoord * uCell) / uSize;
   float aspect = uSize.x / uSize.y;
 
-  vec2 p = vec2(uv.x * aspect, uv.y);
+  // Centre the field so the ripple reads as emanating from the hero.
+  vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);
 
   if (uMouse.z > 0.001) {
-    vec2 dm = p - vec2(uMouse.x * aspect, uMouse.y);
-    p += dm * exp(-dot(dm, dm) * 10.0) * 0.22 * uMouse.z;
+    vec2 dm = p - vec2((uMouse.x - 0.5) * aspect, uMouse.y - 0.5);
+    p += dm * exp(-dot(dm, dm) * 9.0) * 0.28 * uMouse.z;
   }
 
-  float v = uBias
-    + 0.16 * sin(dot(p, normalize(vec2(0.55, 1.0))) * 4.8 - uTime * 0.14)
-    + 0.10 * sin(dot(p, normalize(vec2(1.0, 0.32))) * 7.6 + uTime * 0.09)
-    + 0.06 * cos(dot(p, normalize(vec2(-0.4, 0.9))) * 3.2 - uTime * 0.06);
+  // Very slow rotation keeps the texture alive without reading as a spinner.
+  float a = uTime * 0.035;
+  mat2 rot = mat2(cos(a), -sin(a), sin(a), cos(a));
+  vec2 q = rot * p;
+
+  float radius = length(q);
+  float angle = atan(q.y, q.x);
+
+  // Expanding, slightly warped rings replace the old drifting interference.
+  float rings = sin(
+    radius * 14.0 - uTime * 0.5 + 1.4 * sin(angle * 2.0 + uTime * 0.07)
+  );
+  float sweep = sin(q.y * 6.0 + uTime * 0.2);
+  float shear = cos(q.x * 9.0 - q.y * 5.0 - uTime * 0.14);
+
+  float v = uBias + 0.17 * rings + 0.09 * sweep + 0.04 * shear;
 
   if (uCalm.z > 0.0) {
     vec2 d = vec2((uv.x - uCalm.x) / uCalm.z, (uv.y - uCalm.y) / uCalm.w);
@@ -84,12 +97,12 @@ const DitherWaveBackground = ({
   children,
   className = "",
   style,
-  lightColor = "#ffffff",
-  lightPaperColor = "#93b4ff",
-  darkColor = "#0a0a0a",
-  darkPaperColor = "#2b4acb",
+  lightColor = "#0a0a0a",
+  lightPaperColor = "#ffffff",
+  darkColor = "#d4d4d8",
+  darkPaperColor = "#09090a",
   pixelSize = 2.5,
-  density = 0.56,
+  density = 0.42,
   speed = 1,
   interactive = true,
 }: DitherWaveBackgroundProps) => {
@@ -125,7 +138,7 @@ const DitherWaveBackground = ({
       return;
     }
     state.gl.uniform3fv(state.inkA, parseHexRgb(activeColor, "#ffffff"));
-    state.gl.uniform3fv(state.inkB, parseHexRgb(activePaperColor, "#dbe4ff"));
+    state.gl.uniform3fv(state.inkB, parseHexRgb(activePaperColor, "#ffffff"));
     state.draw();
   }, [activeColor, activePaperColor]);
 
@@ -208,7 +221,7 @@ const DitherWaveBackground = ({
 
     const initialColors = colorsRef.current;
     gl.uniform3fv(inkAUniform, parseHexRgb(initialColors.ink, "#ffffff"));
-    gl.uniform3fv(inkBUniform, parseHexRgb(initialColors.paper, "#dbe4ff"));
+    gl.uniform3fv(inkBUniform, parseHexRgb(initialColors.paper, "#ffffff"));
     gl.uniform4f(uniform("uCalm"), 0, 0, 0, 0);
     gl.uniform1f(
       uniform("uBias"),

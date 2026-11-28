@@ -19,7 +19,7 @@ export const ModeSwitcher = () => {
         <Button
           variant="ghost"
           size="icon"
-          className="group/toggle extend-touch-target size-8"
+          className="group/toggle extend-touch-target size-9 rounded-[9px] text-muted-foreground hover:bg-[var(--int-btn-1)] hover:text-[var(--int-ink)]"
           onClick={toggleTheme}
           title="Toggle theme"
         >
