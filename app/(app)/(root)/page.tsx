@@ -12,7 +12,7 @@ export default function IndexPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: "Home", path: ROUTES.HOME }]} />
-      <div className="pointer-events-none fixed inset-0 z-0 opacity-45 dark:opacity-55">
+      <div className="pointer-events-none fixed inset-0 z-0 opacity-55 dark:opacity-50">
         <DitherWaveBackground />
         <div
           aria-hidden="true"

@@ -601,6 +601,10 @@
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
+
+  .nav-enter {
+    animation: none;
+  }
 }
 
 /* DialKit Responsive & Mobile Styling */
@@ -629,6 +633,37 @@
 .mat-float {
   background: linear-gradient(180deg, var(--int-panel), var(--int-panel-2));
   box-shadow: var(--int-shadow-float);
+}
+
+/* Translucent, tactile surface for the floating site navigation. */
+.mat-nav {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--int-panel) 86%, transparent),
+    color-mix(in srgb, var(--int-panel-2) 92%, transparent)
+  );
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow:
+    0 0 0 1px var(--int-hairline-strong),
+    inset 0 1px 0 var(--int-hi),
+    inset 0 -1px 0 var(--int-lo),
+    0 2px 4px -2px #0000001a,
+    0 20px 48px -24px #00000080;
+}
+
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.nav-enter {
+  animation: nav-in 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .mat-well {

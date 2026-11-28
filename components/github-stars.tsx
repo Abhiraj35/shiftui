@@ -15,8 +15,10 @@ import { cn } from "@/lib/utils";
 
 export const GitHubStars = ({
   stargazersCount,
+  className,
 }: {
   stargazersCount: number;
+  className?: string;
 }) => {
   const play = useFeedback({ sound: "success" });
 
@@ -24,7 +26,11 @@ export const GitHubStars = ({
     <Tooltip>
       <TooltipTrigger asChild>
         <a
-          className={cn(buttonVariants({ size: "sm", variant: "ghost" }))}
+          className={cn(
+            buttonVariants({ size: "sm", variant: "ghost" }),
+            "h-9 rounded-[9px] px-2.5 text-[var(--int-ink)] hover:bg-[var(--int-btn-1)]",
+            className
+          )}
           href={addQueryParams(LINK.GITHUB, UTM_PARAMS)}
           onClick={play}
           rel="noopener"

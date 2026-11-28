@@ -1,5 +1,6 @@
 "use client";
 
+import { SearchIcon } from "lucide-react";
 import { forwardRef } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -21,18 +22,23 @@ export const CommandMenuTrigger = forwardRef<
   return (
     <Button
       ref={ref}
-      variant="secondary"
+      variant="ghost"
       className={cn(
-        "bg-surface text-surface-foreground/60 dark:bg-card relative h-8 w-full justify-start pl-2.5 font-normal shadow-none sm:pr-12 md:w-40 lg:w-56 xl:w-64",
+        "mat-well relative h-9 w-full justify-start gap-2 rounded-[9px] pl-3 pr-10 text-[12.5px] font-normal text-muted-foreground shadow-none hover:bg-transparent hover:text-[var(--int-ink)]",
         className
       )}
       {...props}
     >
+      <SearchIcon className="size-3.5 shrink-0" />
       <span className="hidden lg:inline-flex">Search documentation...</span>
       <span className="inline-flex lg:hidden">Search...</span>
-      <div className="absolute top-1.5 right-1.5 hidden gap-1 sm:flex">
-        <Kbd>{isMac ? "⌘" : "Ctrl"}</Kbd>
-        <Kbd className="aspect-square">K</Kbd>
+      <div className="absolute top-1/2 right-1.5 hidden -translate-y-1/2 gap-0.5 sm:flex">
+        <Kbd className="h-4 min-w-4 rounded-[4px] px-0.5 text-[10px]">
+          {isMac ? "⌘" : "Ctrl"}
+        </Kbd>
+        <Kbd className="aspect-square h-4 min-w-4 rounded-[4px] px-0 text-[10px]">
+          K
+        </Kbd>
       </div>
     </Button>
   );

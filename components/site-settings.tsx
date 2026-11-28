@@ -92,7 +92,7 @@ export const SiteSettings = () => {
     <Button
       variant="ghost"
       size="icon"
-      className="group/settings extend-touch-target size-8"
+      className="group/settings extend-touch-target size-9 rounded-[9px] text-muted-foreground hover:bg-[var(--int-btn-1)] hover:text-[var(--int-ink)]"
       aria-label="Settings"
     >
       <SettingsIcon />
