@@ -72,6 +72,22 @@ export const SiteSettings = () => {
     vibrateIconRef.current?.stopAnimation();
   };
 
+  // Warm the lazily-loaded feedback engine when a visitor opts in, so the
+  // first interaction after enabling it still feels instant.
+  const handleSoundChange = (enabled: boolean) => {
+    setSoundEnabled(enabled);
+    if (enabled) {
+      void import("@/lib/feedback-engine");
+    }
+  };
+
+  const handleHapticsChange = (enabled: boolean) => {
+    setHapticsEnabled(enabled);
+    if (enabled) {
+      void import("@/lib/feedback-engine");
+    }
+  };
+
   const trigger = (
     <Button
       variant="ghost"
@@ -92,7 +108,7 @@ export const SiteSettings = () => {
         </div>
         <Toggle
           pressed={soundEnabled}
-          onPressedChange={setSoundEnabled}
+          onPressedChange={handleSoundChange}
           aria-label="Toggle sound"
           variant="ghost"
           size="icon-sm"
@@ -109,7 +125,7 @@ export const SiteSettings = () => {
         </div>
         <Toggle
           pressed={hapticsEnabled}
-          onPressedChange={setHapticsEnabled}
+          onPressedChange={handleHapticsChange}
           aria-label="Toggle haptics"
           variant="ghost"
           size="icon-sm"

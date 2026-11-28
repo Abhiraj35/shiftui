@@ -1,3 +1,4 @@
+import { DialKitLoader } from "@/components/dialkit-loader";
 import { DocsSidebar } from "@/components/docs-sidebar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { source } from "@/lib/source";
@@ -13,6 +14,7 @@ export default function DocsLayout({
         <DocsSidebar tree={source.pageTree} />
         <div className="h-full w-full">{children}</div>
       </SidebarProvider>
+      <DialKitLoader />
     </div>
   );
 }

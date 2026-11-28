@@ -4,7 +4,6 @@ import * as React from "react";
 import { useCallback, useEffect, useRef } from "react";
 import { Drawer as DrawerPrimitive } from "vaul";
 
-import { drawerClose, drawerOpen } from "@/audio/core";
 import { useFeedback } from "@/hooks/use-feedback";
 import { cn } from "@/lib/utils";
 
@@ -15,8 +14,8 @@ const Drawer = ({
 }: React.ComponentProps<typeof DrawerPrimitive.Root> & {
   sounds?: boolean;
 }) => {
-  const playOpen = useFeedback({ soundDef: drawerOpen });
-  const playClose = useFeedback({ soundDef: drawerClose });
+  const playOpen = useFeedback({ sound: "drawerOpen" });
+  const playClose = useFeedback({ sound: "drawerClose" });
   const isControlled = props.open !== undefined;
   const lastOpen = useRef(props.open ?? props.defaultOpen ?? false);
 

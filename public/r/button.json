@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button",
   "title": "Button",
-  "description": "A flexible button with animated backgrounds, icon aware spacing, multiple sizes, and pill shapes.",
+  "description": "A flexible, accessible button with variants, sizes, and shape options.",
   "files": [
     {
       "path": "registry/new-york/button.tsx",

@@ -3,7 +3,6 @@
 import { Collapsible as CollapsiblePrimitive } from "radix-ui";
 import { useCallback, useEffect, useRef } from "react";
 
-import { collapse, expand } from "@/audio/core";
 import { useFeedback } from "@/hooks/use-feedback";
 
 const Collapsible = ({
@@ -13,8 +12,8 @@ const Collapsible = ({
 }: React.ComponentProps<typeof CollapsiblePrimitive.Root> & {
   sounds?: boolean;
 }) => {
-  const playExpand = useFeedback({ soundDef: expand });
-  const playCollapse = useFeedback({ soundDef: collapse });
+  const playExpand = useFeedback({ sound: "expand" });
+  const playCollapse = useFeedback({ sound: "collapse" });
   const isControlled = props.open !== undefined;
   const lastOpen = useRef(props.open ?? props.defaultOpen ?? false);
 

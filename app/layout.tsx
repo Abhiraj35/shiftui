@@ -1,10 +1,8 @@
-import { SoundProvider } from "@web-kits/audio/react";
 import type { Metadata } from "next";
 
 import { Analytics } from "@/components/analytics";
-import { DialKitProvider } from "@/components/dialkit-provider";
+import { LazyToaster } from "@/components/lazy-toaster";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Toaster } from "@/components/ui/sonner";
 import { META_THEME_COLORS } from "@/constants/site";
 import { fontVariables } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
@@ -42,14 +40,11 @@ const RootLayout = ({
         fontVariables
       )}
     >
-      <SoundProvider>
-        <ThemeProvider>
-          {children}
-          <Toaster position="top-center" />
-          <DialKitProvider />
-          <Analytics />
-        </ThemeProvider>
-      </SoundProvider>
+      <ThemeProvider>
+        {children}
+        <LazyToaster />
+        <Analytics />
+      </ThemeProvider>
     </body>
   </html>
 );

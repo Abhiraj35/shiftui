@@ -86,20 +86,21 @@ export const SegmentedControl = <T extends string = string>({
 
       if (e.key === "ArrowRight" || e.key === "ArrowDown") {
         e.preventDefault();
-        nextIndex = enabledIndices[(currentPos + 1) % enabledIndices.length];
+        nextIndex =
+          enabledIndices[(currentPos + 1) % enabledIndices.length] ?? null;
       } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
         e.preventDefault();
         nextIndex =
           enabledIndices[
             (currentPos - 1 + enabledIndices.length) % enabledIndices.length
-          ];
+          ] ?? null;
       } else if (e.key === "Home") {
         e.preventDefault();
         const [firstEnabledIndex] = enabledIndices;
         nextIndex = firstEnabledIndex ?? null;
       } else if (e.key === "End") {
         e.preventDefault();
-        nextIndex = enabledIndices.at(-1);
+        nextIndex = enabledIndices.at(-1) ?? null;
       }
 
       if (nextIndex !== null) {

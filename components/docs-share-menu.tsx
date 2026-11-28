@@ -2,7 +2,6 @@
 
 import { EllipsisIcon, LinkIcon } from "lucide-react";
 import { useCallback, useMemo, useRef } from "react";
-import { toast } from "sonner";
 
 import type { ShareIconHandle } from "@/components/animated-icons/share";
 import { ShareIcon } from "@/components/animated-icons/share";
@@ -15,6 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
+import { toast } from "@/lib/toast";
 
 export const DocsShareMenu = ({
   title,

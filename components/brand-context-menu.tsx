@@ -3,7 +3,6 @@
 import { DownloadIcon } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useCallback } from "react";
-import { toast } from "sonner";
 
 import { LogoMark, getLogoMarkSVG } from "@/components/logo";
 import {
@@ -13,6 +12,7 @@ import {
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
+import { toast } from "@/lib/toast";
 
 export const BrandContextMenu = ({
   children,

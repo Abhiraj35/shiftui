@@ -10,7 +10,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { CommandMenuTrigger } from "@/components/command-menu-trigger";
 import {
   Command,
   CommandEmpty,
@@ -146,16 +146,36 @@ export const CommandMenu = ({
   blocks,
   navItems,
   tree,
+  className,
+  open: openProp,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof Dialog> & {
   blocks?: { name: string; description: string; categories: string[] }[];
   navItems: { href: string; label: string }[];
   tree: PageTreeRoot;
+  className?: string;
 }) => {
   const router = useRouter();
   const isMac = useIsMac();
   const [packageManager] = usePackageManager();
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isControlled = openProp !== undefined;
+  const open = isControlled ? openProp : internalOpen;
+  const openRef = useRef(open);
+  openRef.current = open;
+  const setOpen = useCallback(
+    (next: boolean | ((prev: boolean) => boolean)) => {
+      const resolved =
+        typeof next === "function" ? next(openRef.current) : next;
+      openRef.current = resolved;
+      if (!isControlled) {
+        setInternalOpen(resolved);
+      }
+      onOpenChange?.(resolved);
+    },
+    [isControlled, onOpenChange]
+  );
   const [showGoToPage, setShowGoToPage] = useState(false);
   const [copyPayload, setCopyPayload] = useState("");
   const copyFeedback = useFeedback({ sound: "copy" });
@@ -231,12 +251,15 @@ export const CommandMenu = ({
     [packageManager]
   );
 
-  const runCommand = useCallback((command: () => unknown) => {
-    setOpen(false);
-    command();
-  }, []);
+  const runCommand = useCallback(
+    (command: () => unknown) => {
+      setOpen(false);
+      command();
+    },
+    [setOpen]
+  );
 
-  const handleOpenClick = useCallback(() => setOpen(true), []);
+  const handleOpenClick = useCallback(() => setOpen(true), [setOpen]);
 
   const handleFilter = useCallback(
     (value: string, search: string, keywords?: string[]) => {
@@ -311,26 +334,16 @@ export const CommandMenu = ({
 
     document.addEventListener("keydown", down);
     return () => document.removeEventListener("keydown", down);
-  }, [copyPayload, runCommand, copyToClipboard, copyFeedback]);
+  }, [copyPayload, runCommand, copyToClipboard, copyFeedback, setOpen]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen} sounds>
       <DialogTrigger asChild>
-        <Button
-          variant="secondary"
-          className={cn(
-            "bg-surface text-surface-foreground/60 dark:bg-card relative h-8 w-full justify-start pl-2.5 font-normal shadow-none sm:pr-12 md:w-40 lg:w-56 xl:w-64"
-          )}
+        <CommandMenuTrigger
+          className={className}
           onClick={handleOpenClick}
           {...props}
-        >
-          <span className="hidden lg:inline-flex">Search documentation...</span>
-          <span className="inline-flex lg:hidden">Search...</span>
-          <div className="absolute top-1.5 right-1.5 hidden gap-1 sm:flex">
-            <Kbd>{isMac ? "⌘" : "Ctrl"}</Kbd>
-            <Kbd className="aspect-square">K</Kbd>
-          </div>
-        </Button>
+        />
       </DialogTrigger>
       <DialogContent
         showCloseButton={false}

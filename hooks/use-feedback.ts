@@ -1,87 +1,51 @@
 "use client";
 
-import type { SoundDefinition } from "@web-kits/audio";
-import { defineSound } from "@web-kits/audio";
 import { useCallback } from "react";
-import { useWebHaptics } from "web-haptics/react";
 
-import * as audio from "@/audio/core";
 import { useHapticsEnabled } from "@/hooks/use-haptic-toggle";
 import { useSoundEnabled } from "@/hooks/use-sound-toggle";
+import type { FeedbackType } from "@/lib/feedback-types";
 
-type PatchSoundKey = keyof typeof audio._patch.sounds;
-type KebabToCamel<K extends string> = K extends `${infer A}-${infer B}`
-  ? `${A}${Capitalize<KebabToCamel<B>>}`
-  : K;
-
-export type FeedbackType = {
-  [K in PatchSoundKey]: KebabToCamel<K>;
-}[PatchSoundKey];
-
-const toFeedbackKey = (k: string): FeedbackType =>
-  k.replaceAll(/-([a-z])/g, (_, c: string) => c.toUpperCase()) as FeedbackType;
-
-const patchKeyByFeedback = Object.fromEntries(
-  (Object.keys(audio._patch.sounds) as PatchSoundKey[]).map((k) => [
-    toFeedbackKey(k),
-    k,
-  ])
-) as Record<FeedbackType, PatchSoundKey>;
-
-const hapticPresetByType: Partial<Record<FeedbackType, string>> = {
-  blur: "light",
-  checkbox: "light",
-  click: "medium",
-  copy: "selection",
-  deselect: "light",
-  error: "error",
-  focus: "light",
-  heart: "light",
-  hover: "soft",
-  keyPress: "light",
-  notification: "nudge",
-  pop: "medium",
-  radio: "medium",
-  scrollSnap: "selection",
-  select: "selection",
-  star: "medium",
-  success: "success",
-  tabSwitch: "selection",
-  tap: "light",
-  tick: "selection",
-  toggleOff: "light",
-  toggleOn: "light",
-  warning: "warning",
-};
+export type { FeedbackType } from "@/lib/feedback-types";
 
 export interface UseFeedbackOptions {
   sound?: FeedbackType;
-  soundDef?: SoundDefinition;
   haptic?: boolean;
 }
 
-export const useFeedback = ({
-  sound,
-  soundDef,
-  haptic = true,
-}: UseFeedbackOptions) => {
-  const { trigger: hapticTrigger } = useWebHaptics();
+/**
+ * Returns a stable callback that plays the configured feedback.
+ *
+ * The audio and haptics engines are imported on demand, so they stay out of
+ * the initial bundle until a visitor actually turns feedback on and
+ * interacts with the UI.
+ */
+export const useFeedback = ({ sound, haptic = true }: UseFeedbackOptions) => {
   const [soundEnabled] = useSoundEnabled();
   const [hapticsEnabled] = useHapticsEnabled();
 
   return useCallback(() => {
-    if (!sound && !soundDef) {
+    if (!sound) {
       return;
     }
-    if (soundEnabled) {
-      if (sound) {
-        defineSound(audio._patch.sounds[patchKeyByFeedback[sound]])();
-      } else if (soundDef) {
-        defineSound(soundDef)();
-      }
+
+    const shouldPlaySound = soundEnabled;
+    const shouldPlayHaptic = haptic && hapticsEnabled;
+
+    if (!(shouldPlaySound || shouldPlayHaptic)) {
+      return;
     }
-    if (sound && haptic && hapticsEnabled) {
-      void hapticTrigger(hapticPresetByType[sound] ?? "light");
-    }
-  }, [sound, soundDef, haptic, hapticTrigger, soundEnabled, hapticsEnabled]);
+
+    const play = async (): Promise<void> => {
+      const { playFeedback } = await import("@/lib/feedback-engine");
+      playFeedback({
+        haptic,
+        hapticsEnabled: shouldPlayHaptic,
+        sound,
+        soundEnabled: shouldPlaySound,
+      });
+    };
+
+    void play();
+  }, [sound, haptic, soundEnabled, hapticsEnabled]);
 };

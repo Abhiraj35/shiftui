@@ -113,6 +113,11 @@ const DitherWaveBackground = ({
     draw: () => void;
   } | null>(null);
 
+  // Read the latest palette inside the WebGL effect without making theme
+  // changes tear down and rebuild the whole context.
+  const colorsRef = useRef({ ink: activeColor, paper: activePaperColor });
+  colorsRef.current = { ink: activeColor, paper: activePaperColor };
+
   // Update theme colors smoothly without recreating the WebGL context
   useEffect(() => {
     const state = uniformsRef.current;
@@ -131,7 +136,13 @@ const DitherWaveBackground = ({
       return;
     }
 
-    const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
+    const gl = canvas.getContext("webgl", {
+      alpha: false,
+      antialias: false,
+      depth: false,
+      powerPreference: "low-power",
+      stencil: false,
+    });
     if (!gl) {
       return;
     }
@@ -195,8 +206,9 @@ const DitherWaveBackground = ({
     const inkAUniform = uniform("uInkA");
     const inkBUniform = uniform("uInkB");
 
-    gl.uniform3fv(inkAUniform, parseHexRgb(activeColor, "#ffffff"));
-    gl.uniform3fv(inkBUniform, parseHexRgb(activePaperColor, "#dbe4ff"));
+    const initialColors = colorsRef.current;
+    gl.uniform3fv(inkAUniform, parseHexRgb(initialColors.ink, "#ffffff"));
+    gl.uniform3fv(inkBUniform, parseHexRgb(initialColors.paper, "#dbe4ff"));
     gl.uniform4f(uniform("uCalm"), 0, 0, 0, 0);
     gl.uniform1f(
       uniform("uBias"),
@@ -221,7 +233,11 @@ const DitherWaveBackground = ({
     let visible = false;
     let rafId: number | null = null;
     let lastFrame: number | null = null;
+    let lastDraw = 0;
     let inside = false;
+    // The texture drifts slowly, so 30fps is visually identical while
+    // halving GPU work compared to an uncapped rAF loop.
+    const frameInterval = 1000 / 30;
 
     const draw = () => {
       gl.uniform1f(timeUniform, elapsed);
@@ -249,7 +265,10 @@ const DitherWaveBackground = ({
       mouse.y += (mouse.targetY - mouse.y) * posEase;
       mouse.strength += (mouse.targetStrength - mouse.strength) * strengthEase;
 
-      draw();
+      if (now - lastDraw >= frameInterval) {
+        lastDraw = now;
+        draw();
+      }
 
       if (visible && !document.hidden && !motion.matches) {
         rafId = requestAnimationFrame(tick);
@@ -304,7 +323,9 @@ const DitherWaveBackground = ({
     };
 
     const resize = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
+      // The background is a coarse halftone grid; 1.5x DPR stays crisp
+      // while avoiding a full 2x fragment workload on retina screens.
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.round(host.clientWidth * dpr));
       canvas.height = Math.max(1, Math.round(host.clientHeight * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -353,7 +374,7 @@ const DitherWaveBackground = ({
       gl.deleteBuffer(buffer);
       dispose();
     };
-  }, [activeColor, activePaperColor, pixelSize, density, speed, interactive]);
+  }, [pixelSize, density, speed, interactive]);
 
   return (
     <div

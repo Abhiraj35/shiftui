@@ -10,6 +10,7 @@ const { ROUTES } = await jiti.import("./constants/routes");
 const nextConfig = {
   devIndicators: false,
   experimental: {
+    optimizePackageImports: ["motion"],
     viewTransition: true,
   },
   headers() {
@@ -51,6 +52,9 @@ const nextConfig = {
         source: `${ROUTES.DOCS}/:path*.mdx`,
       },
     ];
+  },
+  turbopack: {
+    root: process.cwd(),
   },
 };
 

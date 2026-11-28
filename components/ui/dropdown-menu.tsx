@@ -4,7 +4,6 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 import { useCallback, useEffect, useRef } from "react";
 
-import { dropdownClose, dropdownOpen } from "@/audio/core";
 import type { FeedbackType } from "@/hooks/use-feedback";
 import { useFeedback } from "@/hooks/use-feedback";
 import { cn } from "@/lib/utils";
@@ -16,8 +15,8 @@ const DropdownMenu = ({
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Root> & {
   sounds?: boolean;
 }) => {
-  const playOpen = useFeedback({ soundDef: dropdownOpen });
-  const playClose = useFeedback({ soundDef: dropdownClose });
+  const playOpen = useFeedback({ sound: "dropdownOpen" });
+  const playClose = useFeedback({ sound: "dropdownClose" });
   const isControlled = props.open !== undefined;
   const lastOpen = useRef(props.open ?? props.defaultOpen ?? false);
 

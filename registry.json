@@ -27,6 +27,71 @@
           "target": "components/ui/action-button.tsx"
         }
       ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A flexible, accessible button with variants, sizes, and shape options.",
+      "files": [
+        {
+          "path": "registry/new-york/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-toast",
+      "type": "registry:ui",
+      "title": "Pixel Toast",
+      "description": "A compact toast notification with pixel-inspired motion and visual treatment.",
+      "files": [
+        {
+          "path": "registry/new-york/pixel-toast.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pixel-toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hold-to-confirm",
+      "type": "registry:ui",
+      "title": "Hold to Confirm",
+      "description": "A press-and-hold confirmation control with tactile progress and abort behavior.",
+      "files": [
+        {
+          "path": "components/interior/hold-to-confirm.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hold-to-confirm.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing-toggle",
+      "type": "registry:ui",
+      "title": "Pricing Toggle",
+      "description": "An accessible pricing interval toggle with a spring-driven selected state.",
+      "files": [
+        {
+          "path": "components/interior/pricing-toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pricing-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "A keyboard-accessible segmented control with animated selection.",
+      "files": [
+        {
+          "path": "components/interior/segmented-control.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/segmented-control.tsx"
+        }
+      ]
     }
   ]
 }
